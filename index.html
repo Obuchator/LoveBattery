@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Твоя шкала любви · 0–100% · Softline</title>
+    <style>
+        /* Фирменная палитра — синий заменён на красный A20C33, серые круги 4A546C */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        body {
+            background: #F4F7FC;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            color: #1C2A5B;
+        }
+        .test-container {
+            max-width: 820px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 40px 40px 32px 32px;
+            box-shadow: 0 20px 40px rgba(28,42,91,0.08);
+            padding: 36px 32px;
+            border: 1px solid #E7ECF5;
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1C2A5B;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .love-battery {
+            background: #FCE8EC;
+            border-radius: 60px;
+            padding: 12px 24px;
+            display: inline-block;
+            margin: 8px 0 20px 0;
+            font-weight: 600;
+            color: #1C2A5B;
+            border: 2px solid #A20C33;
+            font-size: 1.15rem;
+            line-height: 1.4;
+        }
+        .ascii-divider {
+            font-family: 'Courier New', monospace;
+            color: #A20C33;
+            line-height: 1.3;
+            white-space: pre;
+            font-size: 12px;
+            margin: 16px 0 20px;
+            background: #FCE8EC;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px dashed #A20C33;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .question-block {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 0 #D9E2EF;
+            border: 2px solid #E7ECF5;
+            transition: 0.1s;
+        }
+        .q-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            color: #1C2A5B;
+            flex-wrap: wrap;
+        }
+        .q-title span {
+            background: #4A546C;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #FFFFFF;
+            border: 2px solid #A20C33;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .q-title pre {
+            font-size: 0.9rem;
+            margin: 0;
+            color: #1C2A5B;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #F8FAFE;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            transition: 0.1s ease;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1C2A5B;
+        }
+        .option:hover {
+            background: #FCE8EC;
+            border-color: #A20C33;
+        }
+        .option input {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #A0B8CC;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.08s;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .option input:checked {
+            border: 8px solid #A20C33;
+            background: white;
+        }
+        .option label {
+            flex: 1;
+            font-size: 1.03rem;
+            cursor: pointer;
+            color: #1C2A5B;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+        button {
+            background: #A20C33;
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 18px 28px;
+            border-radius: 120px;
+            width: 100%;
+            margin: 24px 0 10px;
+            border-bottom: 6px solid #710823;
+            transition: 0.08s;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            letter-spacing: 1px;
+        }
+        button:active {
+            border-bottom-width: 2px;
+            transform: translateY(4px);
+        }
+        .result-area {
+            background: #F8FAFE;
+            border-radius: 36px;
+            padding: 32px 28px;
+            margin-top: 40px;
+            border: 4px solid #A20C33;
+            font-size: 1.1rem;
+            color: #1C2A5B;
+        }
+        .hidden {
+            display: none;
+        }
+        .love-meter {
+            background: #E7ECF5;
+            border-radius: 100px;
+            height: 32px;
+            margin: 20px 0;
+            border: 2px solid #1C2A5B;
+            position: relative;
+            overflow: hidden;
+        }
+        .love-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #A20C33, #D44A6A);
+            transition: width 0.4s;
+            border-radius: 100px;
+        }
+        .ascii-big {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #1C2A5B;
+            background: #FCE8EC;
+            padding: 18px;
+            border-radius: 24px;
+            margin: 20px 0 16px;
+            white-space: pre;
+            display: flex;
+            justify-content: center;
+            border: 2px dashed #A20C33;
+            font-weight: 600;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .drink-box {
+            background: #FCE8EC;
+            padding: 16px 24px;
+            border-radius: 60px 20px 60px 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 16px;
+            border: 3px solid #A20C33;
+            color: #1C2A5B;
+            font-size: 1.1rem;
+            word-break: break-word;
+        }
+        footer {
+            margin-top: 28px;
+            color: #5E6F8C;
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        h2, h3 {
+            color: #1C2A5B;
+        }
+        .softline-tag {
+            color: #A20C33;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* 📱 АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 16px 12px;
+            }
+            .test-container {
+                padding: 24px 20px;
+                border-radius: 32px;
+            }
+            h1 {
+                font-size: 1.8rem;
+                gap: 8px;
+            }
+            .love-battery {
+                font-size: 1rem;
+                padding: 10px 18px;
+            }
+            .question-block {
+                padding: 20px 18px;
+                border-radius: 24px;
+            }
+            .q-title {
+                font-size: 1.2rem;
+                gap: 12px;
+            }
+            .q-title span {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+            .option {
+                padding: 12px 16px;
+                gap: 14px;
+            }
+            .option label {
+                font-size: 0.98rem;
+            }
+            button {
+                font-size: 1.3rem;
+                padding: 16px 20px;
+            }
+            .result-area {
+                padding: 24px 20px;
+            }
+            .ascii-big {
+                font-size: 11px;
+                padding: 14px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 12px 8px;
+            }
+            .test-container {
+                padding: 20px 16px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .love-battery {
+                font-size: 0.95rem;
+                padding: 10px 16px;
+                line-height: 1.3;
+            }
+            .q-title {
+                font-size: 1.1rem;
+                gap: 10px;
+            }
+            .q-title span {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+                border-width: 1.8px;
+            }
+            .q-title pre {
+                font-size: 0.8rem;
+            }
+            .option {
+                padding: 10px 14px;
+                gap: 12px;
+            }
+            .option label {
+                font-size: 0.93rem;
+            }
+            .option input {
+                width: 22px;
+                height: 22px;
+            }
+            .option input:checked {
+                border-width: 7px;
+            }
+            button {
+                font-size: 1.2rem;
+                padding: 14px 18px;
+                border-bottom-width: 4px;
+            }
+            .result-area {
+                padding: 20px 16px;
+                border-width: 3px;
+            }
+            .ascii-big {
+                font-size: 10px;
+                padding: 12px;
+                margin: 16px 0;
+            }
+            .drink-box {
+                padding: 12px 18px;
+                font-size: 0.98rem;
+            }
+            .love-meter {
+                height: 28px;
+            }
+        }
+
+        /* Для совсем маленьких экранов */
+        @media screen and (max-width: 360px) {
+            .q-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .option {
+                padding: 10px 12px;
+            }
+            .ascii-divider {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <h1>
+        <span style="color: #1C2A5B;">❤️</span> ТВОЯ ШКАЛА ЛЮБВИ
+    </h1>
+    <div class="love-battery">
+        🔋 ответьте на 16 вопросов и определи свой уровень заряда любовью на сегодня
+    </div>
+    
+    <!-- ASCII с акцентным красным -->
+    <div class="ascii-divider">
+    ╭──────────────────────────────────────────╮
+    │      ♡  ˚₊‧⁺˖♡  softline love  ♡˖⁺‧₊˚ ♡    │
+    │       любовь — это тоже батарейка        │
+    ╰──────────────────────────────────────────╯
+    </div>
+
+    <form id="loveTestForm">
+        <div id="questionsContainer"></div>
+        <button type="button" id="calculateBtn">
+            <span>🔋</span> УЗНАТЬ ЗАРЯД <span>❤️</span>
+        </button>
+    </form>
+
+    <!-- Зона результата -->
+    <div id="resultBlock" class="result-area hidden">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;">
+            <h2 style="color: #1C2A5B; font-size: 1.9rem; font-weight: 800;">♡ ваш пульс</h2>
+            <span style="font-size: 2.8rem; color: #A20C33;">🔋</span>
+        </div>
+        
+        <!-- Схематичная батарейка с красным акцентом -->
+        <div class="ascii-big" id="batteryAscii">
+            ❤️‍🔥 УРОВЕНЬ ЛЮБВИ · softline ❤️‍🔥
+        </div>
+        
+        <!-- Язык любви -->
+        <div style="background: #FCE8EC; border-radius: 24px; padding: 24px; margin: 16px 0; border: 2px solid #A20C33;">
+            <span style="font-size: 2.2rem; display: block; margin-bottom: 12px;">🫂</span>
+            <div style="font-weight: 800; font-size: 1.6rem; color:#1C2A5B;" id="loveLanguageResult">...</div>
+            <div style="margin-top: 14px; font-size: 1rem; line-height: 1.5; color:#1C2A5B;" id="loveLanguageDesc"></div>
+        </div>
+        
+        <!-- Процентная шкала -->
+        <div style="margin: 24px 0 12px;">
+            <span style="font-weight: 700; font-size: 1.4rem; color:#1C2A5B;">🔋 заряд: <span id="batteryPercent">0</span>%</span>
+            <div class="love-meter">
+                <div class="love-fill" id="batteryFill" style="width: 0%;"></div>
+            </div>
+        </div>
+        
+        <!-- Режим и описание -->
+        <div style="background: #FCE8EC; border-radius: 28px; padding: 28px; margin-top: 24px; border: 4px solid #A20C33;">
+            <span style="font-size: 2.5rem;" id="modeEmoji">🧊</span>
+            <div style="font-size: 1.7rem; font-weight: 700; margin: 10px 0 8px; color:#1C2A5B;" id="modeTitle">Режим «Кактус в спячке»</div>
+            <div style="font-size: 1rem; line-height: 1.6; color:#1C2A5B;" id="modeDesc"></div>
+        </div>
+        
+        <!-- Любимый напиток -->
+        <div style="margin-top: 28px;" id="drinkBlock">
+            <span style="font-size: 1.8rem; color:#1C2A5B;">☕️</span>
+            <div class="drink-box" id="drinkText">твой напиток любви — какао с зефиром</div>
+        </div>
+        
+        <!-- финальное тепло -->
+        <div style="margin-top: 32px; padding-top: 20px; border-top: 4px dashed #A20C33; font-style: italic; font-size: 1.1rem; color:#1C2A5B;">
+            <span id="closingNote"></span>
+        </div>
+        <div style="margin-top: 16px; text-align: right;" class="softline-tag">#softline love</div>
+    </div>
+    
+    <footer>
+        ⋆｡°✩ 14 февраля — ты справляешься ✩°｡⋆ · softline
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ---------------------------------------------------------
+        // 16 ВОПРОСОВ — без букв, только текст
+        // ---------------------------------------------------------
+        const questions = [
+            { ascii: "   🌅   \n  ˗ˋˏ ♡ ˎˊ˗  \n 'проснуться и тянуться'", 
+              text: "Какое у тебя сегодня утро?", 
+              options: [
+                "Встал(а) и сразу захотелось обниматься",
+                "Кофе в тишине — идеально",
+                "Срочно пишу всем «с добрым»",
+                "Уткнулся(ась) в телефон, всех игнорю",
+                "Меня разбудил кот/собака — уже любовь"
+              ] },
+            { ascii: "   🎁   \n  (´｡• ᵕ •｡`) ♡ ", 
+              text: "Партнёр/близкий человек дарит тебе подарок без повода. Твоя реакция?",
+              options: [
+                "Обнимаю и зависаю так на минуту",
+                "«Зачем тратился?» — но внутри таю",
+                "Сразу придумываю, что подарить в ответ",
+                "Предлагаю вечером вместе приготовить ужин",
+                "Фоткаю и отправляю маме/подруге"
+              ] },
+            { ascii: "   😴   \n  ( ˘ ³˘)♥\n   устал(а)", 
+              text: "Ты устал(а) как собака. Чего хочется больше всего?",
+              options: [
+                "Чтобы просто полежали рядом молча",
+                "Услышать «Ты справишься, я рядом»",
+                "Получить массаж плеч",
+                "Чтобы никто не трогал 2 часа",
+                "Вкусный чай и плед — и точка"
+              ] },
+            { ascii: "   💔   \n  ‘cause love", 
+              text: "Что для тебя обиднее всего в близких отношениях?",
+              options: [
+                "Человек смотрит в телефон, когда я говорю",
+                "Редко говорит «люблю»",
+                "Забыл про важную дату",
+                "Отодвинулся(ась), когда я хотел(а) обняться",
+                "Не заметил(а), что я расстроен(а)"
+              ] },
+            { ascii: "   🏠   \n  ／＼❤️\n 家族", 
+              text: "Как ты проявляешь любовь к родителям или семье?",
+              options: [
+                "Звоню просто так, спросить «как дела?»",
+                "Привожу продукты/вкусняшки без повода",
+                "Помогаю с ремонтом/техникой/документами",
+                "Обнимаю при встрече и говорю «скучал(а)»",
+                "Редко, но они знают, что я их люблю"
+              ] },
+            { ascii: "   🍽️   \n  ♡  вечер  ♡", 
+              text: "Твой идеальный вечер дома с семьёй — это:",
+              options: [
+                "Все в сборе за одним столом",
+                "Каждый в своей комнате, но в одном чате",
+                "Готовим что-то вместе и шумим",
+                "Лежим и смотрим дурацкое шоу",
+                "Я приехал(а) — и уже праздник"
+              ] },
+            { ascii: "   🐈   \n  /\\_/\\\n ( . . )\n  >^.<", 
+              text: "Как твой питомец (или питомец мечты) получает от тебя любовь?",
+              options: [
+                "Говорю с ним человеческим голосом и по делу",
+                "Подкупаю вкусняшками",
+                "Чешу за ухом, пока не уснёт",
+                "Таскаю с собой по квартире и показываю окно",
+                "Уважаю его личные границы (он сам придёт)"
+              ] },
+            { ascii: "   🐾   \n  doggo & cat", 
+              text: "Ты видишь бездомного кота/собаку. Твои действия:",
+              options: [
+                "Пройду мимо, но сердце ёкнет",
+                "Куплю паштет и оставлю у подъезда",
+                "Заберу домой (или начну искать хозяев)",
+                "Сфоткаю и отправлю в чат «кто возьмёт?»",
+                "Посижу рядом, если дастся"
+              ] },
+            { ascii: "   ☕   \n  (¦3[▓▓]\n   чаёк", 
+              text: "Твой главный утренний ритуал любви к себе:",
+              options: [
+                "Заварить идеальный чай/кофе в любимой кружке",
+                "Съесть горячую булочку с маслом, ни с кем не делясь",
+                "Медленно пить какао и смотреть в окно",
+                "Сделать смузи/фруктовую тарелку красиво",
+                "Поспать лишние 15 минут — это тоже забота"
+              ] },
+            { ascii: "   🍓   \n  ягода-малинка", 
+              text: "Какие фрукты/ягоды — твой язык любви к жизни?",
+              options: [
+                "Клубника — нежность и праздник",
+                "Манго — экзотика и кайф",
+                "Банан — надёжно и всегда под рукой",
+                "Виноград — хочется есть по одной, не могу остановиться",
+                "Яблоко — просто, честно, по-домашнему"
+              ] },
+            { ascii: "   🥐   \n  クロワッサン", 
+              text: "Что ты чувствуешь, когда ешь круассан с шоколадом?",
+              options: [
+                "Я люблю этот мир",
+                "Я люблю себя",
+                "Я люблю французов",
+                "А где ещё один?",
+                "Мне немного стыдно, но вкусно"
+              ] },
+            { ascii: "   🍰   \n  последний кусок", 
+              text: "Твоя философия относительно последнего кусочка пирожного:",
+              options: [
+                "Отдам тому, кого люблю больше",
+                "Разделю пополам — это и есть любовь",
+                "Съем сам(а) — любовь к себе важнее",
+                "Оставлю на потом (никогда не оставляю)",
+                "Заверну и подарю завтра"
+              ] },
+            { ascii: "   👋   \n  улыбка", 
+              text: "Как ты проявляешь любовь к незнакомцам и окружающим?",
+              options: [
+                "Улыбаюсь в общественном транспорте",
+                "Пропускаю вперёд в очереди",
+                "Оставляю добрые комментарии в соцсетях",
+                "Могу сделать комплимент прохожему",
+                "Никак — я вообще интроверт"
+              ] },
+            { ascii: "   🌿   \n  жить — любить", 
+              text: "Что для тебя «любовь к жизни»?",
+              options: [
+                "Замечать красивое в обычном",
+                "Есть вкусное и не жалеть",
+                "Делать то, что хочется, без чувства вины",
+                "Заботиться о тех, кто слабее",
+                "Просыпаться без будильника"
+              ] },
+            { ascii: "   📱   \n  мем-настроение", 
+              text: "Выбери мем про твои отношения с людьми/собой прямо сейчас:",
+              options: [
+                "Кот, который спит в обнимку с игрушкой",
+                "Панда, лениво жующая бамбук",
+                "Собака, виляющая хвостом так, что размыто",
+                "Енот, который «ничего не обещал»",
+                "Сова с большими глазами в 3 часа ночи"
+              ] },
+            { ascii: "   🔋   \n  love battery", 
+              text: "Если бы любовь была зарядкой на телефоне, сколько % у тебя осталось к вечеру пятницы?",
+              options: [
+                "5% — режим энергосбережения",
+                "30% — хватит на смс",
+                "70% — могу гулять",
+                "100% — я сегодня батарейка-танк",
+                "Я подключён(а) к розетке, всё хорошо"
+              ] }
+        ];
+
+        const container = document.getElementById('questionsContainer');
+        questions.forEach((q, idx) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'q-title';
+            titleDiv.innerHTML = `<span>${idx+1}</span> <pre style="font-family: 'Courier New'; margin:0; font-size:0.9rem; color:#1C2A5B;">${q.ascii}</pre>`;
+            
+            const questionText = document.createElement('div');
+            questionText.style.fontSize = '1.25rem';
+            questionText.style.fontWeight = '600';
+            questionText.style.margin = '8px 0 16px 0';
+            questionText.style.color = '#1C2A5B';
+            questionText.style.lineHeight = '1.4';
+            questionText.innerText = q.text;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            q.options.forEach((opt, optIdx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${idx}`;
+                radio.value = String.fromCharCode(97 + optIdx);
+                radio.id = `q${idx}opt${optIdx}`;
+                const label = document.createElement('label');
+                label.htmlFor = `q${idx}opt${optIdx}`;
+                label.innerText = opt;
+                
+                optDiv.appendChild(radio);
+                optDiv.appendChild(label);
+                optionsDiv.appendChild(optDiv);
+            });
+            
+            block.appendChild(titleDiv);
+            block.appendChild(questionText);
+            block.appendChild(optionsDiv);
+            container.appendChild(block);
+        });
+
+        function calculate() {
+            let answers = [];
+            for (let i = 0; i < 16; i++) {
+                const radios = document.getElementsByName(`q${i}`);
+                let selected = null;
+                for (let r of radios) {
+                    if (r.checked) {
+                        selected = r.value;
+                        break;
+                    }
+                }
+                if (!selected) {
+                    alert(`✨ Ответь на вопрос ${i+1} — это важно для твоего заряда.`);
+                    return null;
+                }
+                answers.push(selected);
+            }
+
+            const counts = { a:0, b:0, c:0, d:0, e:0 };
+            answers.forEach(ans => counts[ans]++);
+            let loveLang = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+
+            const langMap = {
+                a: { name: '❤️ Прикосновения', desc: 'Любовь чувствуется кожей. Объятия, поглаживания, случайные касания. Человек, который кладёт голову на плечо и берёт за руку. И да — обнимать котов — это святое.' },
+                b: { name: '💬 Слова поощрения', desc: 'Важно слышать и говорить. «Люблю», «скучаю», «ты классный/классная». Длинные сообщения и комплименты, которые помнятся годами.' },
+                c: { name: '🎁 Подарки', desc: 'Не про деньги — про внимание. Завернуть, подписать, найти то самое. Подарок говорит: «Я думаю о тебе».' },
+                d: { name: '⏳ Время', desc: 'Главный подарок — присутствие. Рядом. Без телефона. Быть с тем, кого любишь, даже в полной тишине.' },
+                e: { name: '🛠️ Помощь', desc: 'Любовь делами. Починить, приготовить, решить проблему. «Я рядом» часто звучит как «чем помочь?».' }
+            };
+
+            let sum = 0;
+            answers.forEach(ans => {
+                if (ans === 'a') sum += 90;
+                else if (ans === 'b') sum += 70;
+                else if (ans === 'c') sum += 50;
+                else if (ans === 'd') sum += 30;
+                else if (ans === 'e') sum += 20;
+            });
+            let battery = Math.min(100, Math.max(0, Math.round(sum / 16)));
+
+            let modeEmoji, modeTitle, modeDesc;
+            if (battery <= 30) {
+                modeEmoji = '🧊🌵';
+                modeTitle = 'Режим «Кактус в спячке»';
+                modeDesc = 'Любовь есть. Правда. Просто сейчас — режим экономии энергии. Нужно тихо, тепло и чтобы никто не трогал. Это нормально. Даже кактусы цветут, просто не всегда. Что заряжает: одиночество, любимый сериал, сон, честное «я устал(а)» без чувства вины.';
+            } else if (battery <= 50) {
+                modeEmoji = '🏠☕';
+                modeTitle = 'Режим «Домашний уют»';
+                modeDesc = 'Любовь тихая и тёплая. Она — в чашке чая, в запахе булочек, в пледе, в коте на коленях. Не кричать о чувствах, но создавать их. Каждый день. По чуть-чуть.';
+            } else if (battery <= 70) {
+                modeEmoji = '🤝🐕';
+                modeTitle = 'Режим «Друг человека»';
+                modeDesc = 'Щедрость на заботу. Помочь коллеге, поддержать подругу, угостить бариста. Родители любят, друзья обожают, дворовые коты знают маршрут. Тот человек, к которому приходят «просто посидеть рядом».';
+            } else if (battery <= 90) {
+                modeEmoji = '🌸✨';
+                modeTitle = 'Режим «Романтик с разносом»';
+                modeDesc = 'Вера в любовь по-настоящему. Цветы без повода, сюрпризы, записки, свечи. Готовность дарить тепло и искать повод порадовать. С тобой хочется быть нежнее.';
+            } else {
+                modeEmoji = '☀️🌻';
+                modeTitle = 'Режим «Солнце»';
+                modeDesc = 'Девиз: «Любовь везде». Обнимать подруг, гладить собак на улице, хвалить кассира. Замечать красивое в обычном и верить, что мир — это праздник. Заражать теплом без антител.';
+            }
+
+            const drinks = [
+                'какао с зефиром — нежность и тепло',
+                'эспрессо — коротко, сильно, честно',
+                'чай с бергамотом — спокойная глубина',
+                'клубничный смузи — ярко, сочно, летне',
+                'глинтвейн — согревать других',
+                'матча латте — модно, но не всем понятно',
+                'просто вода — необходимая простота'
+            ];
+            const randomDrink = drinks[Math.floor(Math.random() * drinks.length)];
+            
+            let batteryPic = '';
+            if (battery < 20) batteryPic = '   🔋🪫\n  [    ]  критический уровень';
+            else if (battery < 50) batteryPic = '   🔋\n  [ ██  ]  средний заряд';
+            else if (battery < 80) batteryPic = '   🔋\n  [████ ]  хороший заряд';
+            else batteryPic = '   🔋⚡\n  [█████]  полный!';
+            
+            document.getElementById('batteryAscii').innerHTML = `❤️‍🔥 УРОВЕНЬ ЛЮБВИ · softline ❤️‍🔥\n${batteryPic}`;
+            document.getElementById('loveLanguageResult').innerText = langMap[loveLang].name;
+            document.getElementById('loveLanguageDesc').innerText = langMap[loveLang].desc;
+            document.getElementById('batteryPercent').innerText = battery;
+            document.getElementById('batteryFill').style.width = battery + '%';
+            document.getElementById('modeEmoji').innerText = modeEmoji;
+            document.getElementById('modeTitle').innerText = modeTitle;
+            document.getElementById('modeDesc').innerText = modeDesc;
+            document.getElementById('drinkText').innerHTML = `☕ твой напиток любви — ${randomDrink}`;
+            
+            const notes = [
+                'С 14 февраля. Ты справляешься.',
+                'Любовь не всегда громкая. Иногда она просто есть.',
+                'Твоя батарейка — в твоих руках.',
+                'Сегодня ты — молодец. Просто так.',
+                'Круассан заслужен ✨',
+                'Ты — достаточно. Всегда.'
+            ];
+            document.getElementById('closingNote').innerText = notes[Math.floor(Math.random() * notes.length)];
+            
+            return true;
+        }
+
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            if (calculate()) {
+                document.getElementById('resultBlock').classList.remove('hidden');
+                window.scrollTo({
+                    top: document.getElementById('resultBlock').offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
